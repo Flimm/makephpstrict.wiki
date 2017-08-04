@@ -8,7 +8,7 @@ Welcome to the makephpstrict wiki!
 declare(strict_types=1);
 ```
 
-Only available in PHP >= 7.0.
+Only available in PHP >= 7.0. [See documentation](http://php.net/manual/en/functions.arguments.php#functions.arguments.type-declaration.strict). Note that it only affects the file where the declaration is made, it does not affect necessarily all callers of the functions.
 
 ## Use return type declarations
 
@@ -16,9 +16,11 @@ Only available in PHP >= 7.0.
 function tau(): float {
     return 6.28318; // works great
 }
-function tau_(): float {
+function tau2(): float {
     return "hello"; // causes runtime TypeError
 }
+function tau3(): float {
+    return "1.0"; // causes runtime TypeError, but only if caller's strict_types is 1 sadly
 ```
 
 # Things to avoid
