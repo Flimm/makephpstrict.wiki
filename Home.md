@@ -44,3 +44,14 @@ $my_integer = intval("hello");
 $my_float = floatval("hello");
 // $my_float is now 0.0
 ```
+
+## Check for additional arguments
+
+```php
+function example( $first, $second ) {
+    if ( func_num_args() > 2 ) {
+        throw new Error( "Too many arguments" );
+    }
+    // ...
+}
+```
